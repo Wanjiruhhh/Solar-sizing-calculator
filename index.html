@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENAFRI -Energy Free</title>
+  
+    <link rel="stylesheet" href="styles.css">
+<link rel="icon" href="images/favicon.ico" type ="image/x-icon">
+
+
+<script src="script.js" defer></script>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="sun-loader"></div>
+    </div> 
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <a href="mailto:Enafrisolarcompany@gmail.com">📧 Enafrisolarcompany@gmail.com</a>
+                <a href="tel:+254700898989">📞 +254 700 898 989</a>
+            </div>
+            <div class="top-bar-right">
+                <a href="#calculate"><strong>Sizing Calculator</strong></a>
+                <a href="#about">Meet the Owner</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon"></div>
+                <div class="logo-text">
+                    ENAFRI <span>Energy Free</span>
+                </div>
+            </div>
+            <ul id="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#calculate">Calculate</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+    
+
+               <!-- Auth buttons (shown when logged out) -->
+            <div class="auth-buttons" id="auth-buttons">
+                <a href="#" class="btn-outline btn-sm" onclick="openAuthModal('login'); return false;">Login</a>
+                <a href="#" class="btn btn-primary btn-sm" onclick="openAuthModal('register'); return false;">Register</a>
+            </div>
+ 
+            <!-- User menu (shown when logged in) -->
+            <div class="user-menu" id="user-menu" style="display:none;">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span class="user-name" id="user-name-display">User</span>
+               
+                 <a href="#" class="btn-outline btn-sm" onclick="showMyOrders(); return false;">My Orders</a>
+
+                <a href="#" class="btn-outline btn-sm" onclick="handleLogout(); return false;">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="auth-modal-overlay" id="auth-modal-overlay" style="display:none;" onclick="closeAuthModal(event)">
+        <div class="auth-page-body" onclick="event.stopPropagation()">
+ 
+            <!-- Left panel: branding -->
+            <div class="auth-left-panel">
+                <div class="auth-brand-content">
+                    <div class="auth-brand-logo">☀️</div>
+                    <h2>ENAFRI <span>Energy Free</span></h2>
+                    <p>Join thousands of Kenyans who are saving money and powering their homes with clean solar energy.</p>
+                    <ul class="auth-benefits">
+                        <li>✅ Free Solar Sizing Calculator</li>
+                        <li>✅ Personalised Cost Estimates</li>
+                        <li>✅ Save &amp; Track Your Results</li>
+                        <li>✅ Priority Consultation Access</li>
+                    </ul>
+                    <div class="auth-partner-badge">
+                        🤝 Authorized Partner of <strong>SolarionSolar</strong>
+                    </div>
+                </div>
+            </div>
+ 
+            <!-- Right panel: form -->
+            <div class="auth-right-panel">
+                <div class="auth-form-card">
+                    <button class="auth-modal-close" onclick="closeAuthModal()">&times;</button>
+ 
+                    <!-- Tab switcher -->
+                    <div class="auth-tabs">
+                        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Login</button>
+                        <button class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Register</button>
+                    </div>
+ 
+                    <!-- ===== LOGIN FORM ===== -->
+                     
+                    <div class="auth-form" id="form-login">
+                        <h2>Welcome Back</h2>
+                        <p class="auth-subtitle">Sign in to access the Solar Calculator</p>
+ 
+                        <div class="auth-field">
+                            <label for="login-email">Email Address</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon">📧</span>
+                                <input type="email" id="login-email" placeholder="your@email.com" autocomplete="email">
+                            </div>
+                        </div>
+ 
+                        <div class="auth-field">
+                            <label for="login-password">Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon">🔒</span>
+                                <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+                                <button type="button" class="toggle-pw" onclick="togglePassword('login-password', this)">👁</button>
+                            </div>
+                        </div>
+ 
+                        <div id="login-feedback" class="auth-feedback" style="display:none;"></div>
+ 
+                        <button class="btn btn-primary auth-submit-btn" onclick="handleLogin()">
+                            Login &amp; Calculate →
+                        </button>
+                        <p class="auth-switch-link">Don't have an account? <a href="#" onclick="switchAuthTab('register'); return false;">Register for free →</a></p>
+                    </div>
+ 
+                    <!-- ===== REGISTER FORM ===== -->
+                    <div class="auth-form" id="form-register" style="display:none;">
+                        <h2>Create Account</h2>
+                        <p class="auth-subtitle">Free account — takes 30 seconds</p>
+ 
+                        <div class="auth-field">
+                            <label for="reg-name">Full Name</label>
+                            <div class="auth-input-wrap">
+                               
+                                <input type="text" id="reg-name" placeholder="e.g. John Kamau" autocomplete="name">
+                            </div>
+                        </div>
+ 
+                        <div class="auth-field">
+                            <label for="reg-phone">Phone Number</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon">📞</span>
+                                <input type="tel" id="reg-phone" placeholder="e.g. 0712345678" autocomplete="tel">
+                            </div>
+                        </div>
+ 
+                        <div class="auth-field">
+                            <label for="reg-email">Email Address</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon">📧</span>
+                                <input type="email" id="reg-email" placeholder="your@email.com" autocomplete="email">
+                            </div>
+                        </div>
+ 
+                        <div class="auth-field">
+                            <label for="reg-password">Password <small>(min 6 characters)</small></label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon">🔒</span>
+                                <input type="password" id="reg-password" placeholder="Create a password" autocomplete="new-password">
+                                <button type="button" class="toggle-pw" onclick="togglePassword('reg-password', this)">👁</button>
+                            </div>
+                        </div>
+ 
+                        <div class="auth-field">
+                            <label for="reg-password2">Confirm Password</label>
+                            <div class="auth-input-wrap">
+                                <span class="auth-input-icon">🔒</span>
+                                <input type="password" id="reg-password2" placeholder="Repeat your password" autocomplete="new-password">
+                            </div>
+                        </div>
+ 
+
+                         <div id="register-feedback" class="auth-feedback" style="display:none;"></div>
+
+ 
+                        <button class="btn btn-primary auth-submit-btn" onclick="handleRegister()">
+                            Create Account →
+                        </button>
+                        <p class="auth-switch-link">Already have an account? <a href="#" onclick="switchAuthTab('login'); return false;">Login here →</a></p>
+                    </div>
+ 
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- END AUTH MODAL -->
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-left">
+                <h1>Power Your Future with <span>Solar Energy</span></h1>
+                <p>Leading provider of solar panel installations, consultancy and solar sizing solutions across Kenya</p>
+                <div class="partnership-badge">
+                    🤝 Authorized Partner: <a href="https://www.solarionsolar.com" class="btn btn-primary">SolarionSolar</a>
+                </div>
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn btn-primary">Get Free Consultation</a>
+                    <a href="#calculate" class="btn btn-secondary">Calculate Easily</a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="hero-image"><img src="images/solar-panels-on-roof-in-city-1.jpg" alt="solar installation"></div>
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Bar -->
+    <section class="features-bar">
+        <div class="features-container">
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Quality Assured</h3>
+                <p>Premium Quality products with industry certifications</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Expert Installation</h3>
+                <p>Professional team with 10+ years experience</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Best Prices</h3>
+                <p>Affordable with flexible payment options</p>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon"></div>
+                <h3>Warranty Support</h3>
+                <p>Comprehensive warranty and after-sales services</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="services-container">
+            <div class="section-header">
+                <div class="section-subtitle">Our Services</div>
+                <h2 class="section-title">Complete Solar & Solar sizing Solutions</h2>
+                <p class="section-description">
+                    From residential to commercial installations, we provide end-to-end solutions for all your renewable energy needs.
+                </p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    
+                    <h3>Residential Solar</h3>
+                    <p>Custom solar panel installations for homes. Reduce your electricity bills and increase property value with our tailored residential solutions.</p>
+                    <a href="#contact" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    
+                    <h3>Commercial Solar</h3>
+                    <p>Large-scale solar solutions for businesses and industries through accurate calculation, installations and maintenance.</p>
+                    <a href="#contact" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                  
+                    <h3>Maintenance & Support</h3>
+                    <p>Regular maintenance and 24/7 support services to ensure optimal performance of your solar installations.</p>
+                    <a href="#contact" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    
+                    <h3>Energy Consultation</h3>
+                    <p>Expert consultation on energy efficiency and installation techniques, methods are requirements.</p>
+                    <a href="#contact" class="service-link">Learn More →</a>
+                </div>
+                <div class="service-card">
+                    
+                    <h3>Battery Solutions</h3>
+                    <p>Energy storage systems and battery backup solutions for uninterrupted power supply and maximum savings.</p>
+                    <a href="#contact" class="service-link">Learn More →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+ 
+   
+   
+
+  
+   
+
+        <!-- Page Header -->
+        <section class="calc-hero">
+            <div class="calc-hero-inner">
+                <div class="calc-welcome" id="calc-welcome">
+                    <span class="welcome-badge"> WELCOME TO ENAFRI , <strong id="calc-user-name">User</strong></span>
+                </div>
+                <h1>Solar System <span>Sizing Calculator</span></h1>
+                <p>Enter your energy details below to get a precise estimate of the solar panels, battery storage, inverter size, and total cost for your installation.</p>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section class="calculator-section" id="calculator">
+            <div class="calculator-container">
+
+                <!-- Left: Inputs -->
+                <div class="calc-inputs">
+                    <h3 class="calc-section-title"> Your Energy Profile</h3>
+
+                    <div class="input-card">
+                        <label for="monthly-bill">
+                           
+                            Average Monthly Electricity Bill (KES)
+                        </label>
+                        <div class="input-wrapper">
+                            <span class="input-prefix">KES</span>
+                            <input type="number" id="monthly-bill" min="100" max="500000" value="3000" placeholder="e.g. 3000">
+                        </div>
+                        <span class="input-hint">Check your KPLC bill for this figure</span>
+                    </div>
+
+                    <div class="input-card">
+                        <label for="roof-area">
+                            
+                            Available Roof Area (sq ft)
+                        </label>
+                        <div class="input-wrapper">
+                            <input type="number" id="roof-area" min="50" max="10000" value="500" placeholder="e.g. 500">
+                            <span class="input-suffix">sq ft</span>
+                        </div>
+                        <span class="input-hint">Measure the flat, unshaded portion of your roof</span>
+                    </div>
+
+                    <div class="input-card">
+                        <label for="sunlight-hours">
+                           
+                            Daily Sunlight Hours in Your Area
+                        </label>
+                        <select id="sunlight-hours">
+                            <option value="3">Low – Cloudy/Highland (3 hrs)</option>
+                            <option value="5" selected>Medium – Nairobi / Central (5 hrs)</option>
+                            <option value="6">Good – Coastal / Rift Valley (6 hrs)</option>
+                            <option value="7">High – Arid / Semi-arid (7 hrs)</option>
+                        </select>
+                        <span class="input-hint">Most of Kenya averages 5–6 hours of peak sun</span>
+                    </div>
+
+                    <div class="input-card">
+                        <label for="battery-type">
+                            <span class="input-label-icon">🔋</span>
+                            Preferred Battery Technology
+                        </label>
+                        <select id="battery-type">
+                            <option value="lithium">Lithium (LiFePO4) – Recommended</option>
+                            <option value="agm">AGM Lead-Acid – Budget Option</option>
+                            <option value="gel">Gel Lead-Acid – Mid-range</option>
+                        </select>
+                        <span class="input-hint">Lithium lasts 3× longer but costs more upfront</span>
+                    </div>
+
+                    <div class="input-card">
+                        <label for="autonomy-days">
+                           
+                            Battery Backup Days (Days without sun)
+                        </label>
+                        <select id="autonomy-days">
+                            <option value="1" selected>1 Day (Minimum)</option>
+                            <option value="2">2 Days (Recommended)</option>
+                            <option value="3">3 Days (Heavy backup)</option>
+                        </select>
+                        <span class="input-hint">How many cloudy days should batteries cover?</span>
+                    </div>
+
+                    <button class="btn-calculate" onclick="calculateSolar()">
+                         Calculate My Solar System
+                    </button>
+                </div>
+
+                <!-- Right: Results -->
+                <div class="calc-results-panel" id="calc-results-panel">
+                    <h3 class="calc-section-title">📊 System Estimate</h3>
+
+                    <!-- Placeholder state -->
+                    <div class="results-placeholder" id="results-placeholder">
+                        <div class="placeholder-icon">⚡</div>
+                        <p>Fill in your energy details on the left and click <strong>Calculate</strong> to see your personalised solar system recommendation.</p>
+                    </div>
+
+                    <!-- Results (hidden until calculated) -->
+                    <div class="results" id="calculation-results" style="display:none;">
+                        <!-- Filled by JS -->
+                    </div>
+                   
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Info Section -->
+        <section class="calc-info-section">
+            <div class="calc-info-grid">
+                <div class="calc-info-card">
+                    <div class="calc-info-icon">📐</div>
+                    <h4>How We Calculate</h4>
+                    <p>We use Kenya Power's average tariff (KES 22/kWh), your daily energy use, and local sun hours to size a system that covers 100% of your needs.</p>
+                </div>
+                <div class="calc-info-card">
+                    <div class="calc-info-icon">🔋</div>
+                    <h4>Battery Types Explained</h4>
+                    <p><strong>Lithium (LiFePO4)</strong>: 3,000+ cycles, 80% DoD, 10-year lifespan — best long-term value.<br>
+                    <strong>AGM/Gel</strong>: 500–800 cycles, 50% DoD — lower upfront cost.</p>
+                </div>
+                <div class="calc-info-card">
+                    <div class="calc-info-icon">💰</div>
+                    <h4>About Pricing</h4>
+                    <p>Estimates use current Kenyan market prices. Actual quotes may vary by brand, location, and installation complexity. Contact us for a precise quote.</p>
+                </div>
+            </div>
+        </section>
+
+        
+       
+
+    </div>
+    <!-- end calc-wrapper -->
+
+
+                   
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <div class="why-choose-container">
+            <div class="why-choose-content">
+                <h2>Why Choose Enafri Solar Company?</h2>
+                <p>With over 10 years of experience in the energy sector, we bring unmatched expertise and commitment to every project. Our partnerships with leading brands ensure you get the best technology and support.</p>
+                
+                <ul class="benefits-list">
+                    <li class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <h4>Certified Professionals</h4>
+                            <p>Our team holds industry certifications and undergoes regular training</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <h4>Premium Quality Products</h4>
+                            <p>We use only top-tier solar panels and equipment from trusted manufacturers</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <h4>End-to-End Service</h4>
+                            <p>From consultation to installation and maintenance, we handle everything</p>
+                        </div>
+                    </li>
+                    <li class="benefit-item">
+                        <div class="benefit-icon">✓</div>
+                        <div class="benefit-text">
+                            <h4>Competitive Pricing</h4>
+                            <p>Best rates in the market with flexible payment and financing options</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-number">5000+</span>
+                    <span class="stat-text">Projects Completed</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">10+</span>
+                    <span class="stat-text">Years Experience</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-text">Client Satisfaction</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-text">Support Available</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="about-container">
+            <div class="section-header">
+                <div class="section-subtitle">About Us</div>
+                <h2 class="section-title">Leading the Solar Revolution</h2>
+                <p class="section-description">
+                    Committed to providing sustainable energy solutions for a better tomorrow
+                </p>
+            </div>
+            <div class="about-grid">
+                <div class="about-image">
+                
+                </div>
+                <div class="about-content">
+                    <h3>Our Mission</h3>
+                    <p>At Enafri Solar Company, we are dedicated to making renewable energy accessible and affordable for everyone. Our mission is to accelerate kenya's transition to clean energy through innovative solar solutions and exceptional service.</p>
+                    
+                    <p>As authorized partners of Solarion Solar, we bring cutting-edge Solar energy infrastructures, creating a complete ecosystem for sustainable living.</p>
+                    
+                    <div class="owner-info">
+                        <h4>Michael Kamau</h4>
+                        <p>Founder & Director</p>
+                        <p style="margin-top: 1rem;">Together with Solarion Solar, our experienced partner with over 15 years in the industry, we are driving innovation through our new business initiative.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <div class="contact-info-box">
+                <h3>Get In Touch</h3>
+                <div class="contact-item">
+                   
+                    <div class="contact-details">
+                        <h4>Visit Us</h4>
+                        <p>Enafri Solar Company<br>Mombasa Road, Opposite Mirror 
+                        GM- lane </p>
+                    </div>
+                </div>
+                  <div class="contact-form-box">
+        <h3>Send Us a Message</h3>
+        <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="contact-name" placeholder="e.g. John Kamau">
+        </div>
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="contact-email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+            <label>Message</label>
+            <textarea id="contact-message" placeholder="How can we help you?"></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitContactForm()">Send Message</button>
+    </div>
+</div>
+                <div class="contact-item">
+                    
+                    <div class="contact-details">
+                        <h4>Email Us</h4>
+                        <p>enafrisolar@gmail.com<br>We'll respond within 24 hours</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                   
+                    <div class="contact-details">
+                        <div>
+                        <h4>Our Partnerships</h4>
+                        <p>Authorized Partner:<br>Solarion Solar (Solar Energy)</p>
+                        </div>
+                        <div>
+                            <a href="https://www.solarion.com" class="btn btn-primary" style="margin-top: 0.5rem;">Visit Solarion Solar Website</a>
+                        </div>
+                            
+                    </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <section id="my-orders-section" style="display:none;">
+      <div class="orders-page">
+ 
+        <div class="orders-page-header">
+          <div>
+            <h1>MY ORDERS</h1>
+            <p>Track your solar system purchases and installation progress</p>
+          </div>
+        </div>
+ 
+        <!-- Summary strip — filled by JS -->
+        <div class="orders-summary-strip">
+          <div class="summary-card orange">
+            
+            <div class="summary-info">
+              <strong id="stat-total">—</strong>
+              <span>Total Orders</span>
+            </div>
+          </div>
+          <div class="summary-card green">
+            
+            <div class="summary-info">
+              <strong id="stat-installed">—</strong>
+              <span>Installed</span>
+            </div>
+          </div>
+          <div class="summary-card blue">
+           
+            <div class="summary-info">
+              <strong id="stat-progress">—</strong>
+              <span>In Progress</span>
+            </div>
+          </div>
+          <div class="summary-card amber">
+            
+            <div class="summary-info">
+              <strong id="stat-paid">—</strong>
+              <span>Total Paid</span>
+            </div>
+          </div>
+        </div>
+ 
+        <!-- Filter tabs -->
+        <div class="orders-filter-bar">
+          <button class="filter-tab active" onclick="applyFilter(this,'all')">All Orders</button>
+          <button class="filter-tab" onclick="applyFilter(this,'paid')">Installed </button>
+          <button class="filter-tab" onclick="applyFilter(this,'processing')">In Progress </button>
+          <button class="filter-tab" onclick="applyFilter(this,'pending')">Pending </button>
+          <button class="filter-tab" onclick="applyFilter(this,'canceled')">Cancelled </button>
+        </div>
+ 
+        <!-- Loading spinner -->
+        <div class="orders-loading" id="orders-loading">
+          <div class="spinner"></div>
+          <p>Loading your orders…</p>
+        </div>
+ 
+        <!-- Error state -->
+        <div class="orders-error" id="orders-error">
+          <p id="error-msg">Could not load orders.</p>
+          <button class="btn-action ghost" onclick="loadOrders()">↺ Retry</button>
+        </div>
+ 
+        <!-- Order cards injected here by JS -->
+        <div class="orders-list" id="orders-list" style="display:none;"></div>
+ 
+        <!-- Empty state -->
+        <div class="orders-empty" id="orders-empty">
+          
+          <h3>No orders yet</h3>
+          <p>Use the Solar Calculator to size your system, then place your first order via M-Pesa deposit.</p>
+          <a href="#calculator" class="btn-go-calc" onclick="hideMyOrders(); return false;">Go to Calculator</a>
+        </div>
+ 
+      </div>
+    </section>
+    <!-- END: My Orders Section -->
+ 
+ 
+    <!-- RECEIPT MODAL — sits hidden in DOM, opened by JS -->
+    <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+      <div class="modal-box" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div>
+            <h3>Order Receipt</h3>
+            <p id="modal-subtitle"></p>
+          </div>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="receipt-logo">
+            <span class="receipt-sun">☀️</span>
+            <h4>ENAFRI Solar</h4>
+            <span>Mombasa Road, Nairobi · +254 700 898 989</span>
+          </div>
+          <hr class="receipt-divider" />
+          <div class="receipt-row">
+            <span class="r-label">Order Ref</span>
+            <span class="r-value" id="r-ref" style="font-family:monospace;font-size:.85rem;"></span>
+          </div>
+          <div class="receipt-row"><span class="r-label">Customer</span>   <span class="r-value" id="r-name"></span></div>
+          <div class="receipt-row"><span class="r-label">Email</span>      <span class="r-value" id="r-email"></span></div>
+          <div class="receipt-row"><span class="r-label">System</span>     <span class="r-value" id="r-system"></span></div>
+          <div class="receipt-row"><span class="r-label">Order Date</span> <span class="r-value" id="r-date"></span></div>
+          <hr class="receipt-divider" />
+          <div class="receipt-row">
+            <span class="r-label" id="r-panels-lbl">Solar Panels</span>
+            <span class="r-value" id="r-panels-cost"></span>
+          </div>
+          <div class="receipt-row"><span class="r-label">Battery Bank</span> <span class="r-value" id="r-batt-cost"></span></div>
+          <div class="receipt-row">
+            <span class="r-label" id="r-inv-lbl">Inverter</span>
+            <span class="r-value" id="r-inv-cost"></span>
+          </div>
+          <div class="receipt-row"><span class="r-label">Installation</span> <span class="r-value">KES 10,000</span></div>
+          <div class="receipt-row total">
+            <span class="r-label">TOTAL</span>
+            <span class="r-value" id="r-total"></span>
+          </div>
+          <hr class="receipt-divider" />
+          <div class="receipt-status-block" id="r-mpesa-block" style="display:none;">
+            <span class="rs-icon">✅</span>
+            <strong>Payment Confirmed via M-Pesa</strong>
+            <span id="r-mpesa-ref"></span>
+            </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-action ghost" onclick="closeModal()">Close</button>
+          <button class="btn-action primary" onclick="window.print()">🖨️ Print Receipt</button>
+        </div>
+      </div>
+    </div>
